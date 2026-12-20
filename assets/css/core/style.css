@@ -20,6 +20,22 @@
     position: relative;
     width: 100%;
     max-width: 100%;
+    /* A manual theme-header height plus the standard WP admin toolbar. */
+    --tfw-header-offset: 0px;
+    --tfw-adminbar-offset: 0px;
+    --tfw-sticky-top: calc(var(--tfw-header-offset) + var(--tfw-adminbar-offset));
+}
+
+/* The toolbar is 32px above 782px and 46px on smaller WP layouts. */
+@media (min-width: 701px) {
+    body.admin-bar .wp-block-za-timeline-full-widget .timeline-wrapper {
+        --tfw-adminbar-offset: 32px;
+    }
+}
+@media (min-width: 701px) and (max-width: 782px) {
+    body.admin-bar .wp-block-za-timeline-full-widget .timeline-wrapper {
+        --tfw-adminbar-offset: 46px;
+    }
 }
 
 .timeline-line-animation {
@@ -314,7 +330,7 @@ ul.timeline {
 
     .timeline-animation-other-side-sticky .timeline-side {
         position: sticky;
-        top: 0;
+        top: var(--tfw-sticky-top, 0px);
         align-self: start;
         z-index: 2;
     }
@@ -330,7 +346,7 @@ ul.timeline {
         align-self: start;
 
         position: sticky;
-        top: 0;
+        top: var(--tfw-sticky-top, 0px);
 
         left: auto;
         transform: none;

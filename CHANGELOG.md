@@ -1,10 +1,13 @@
 # Timeline Full Widget — Changelog
 
-## 4.1.0 (October 23, 2026)
+## 4.1.0 (December 20, 2026)
+- Add a configurable **Sticky Header Offset (px)** for Gutenberg and Elementor, including automatic WordPress admin bar spacing without theme-header DOM scanning on scroll.
+- Keep markers and opposite-side sticky content below fixed/sticky site headers; align animated-line progress with the visible viewport and preserve non-sticky mobile markers.
+- Support independent offsets for multiple Timelines, transfer the setting across editors, and keep legacy Gutenberg markup unchanged when the offset is 0.
 - Hide Gutenberg Timeline Item Media Settings until an image or video has been selected, and hide it again when removed.
-- Show custom marker controls independently of the main item media, preserving marker setup without an image or video.
-- Keep saved block markup and Elementor widget behavior unchanged.
-- Development-only: clarify CLI-only lint findings, restrict test utilities to CLI requests, and exclude `scripts/` from optional local Plugin Check scans. No frontend or saved-content changes.
+- Show custom marker controls independently of main media.
+- Development-only: clarify CLI-only lint findings, restrict test utilities to CLI requests, and exclude `scripts/` from optional local Plugin Check scans. No frontend or saved-content changes from these housekeeping updates.
+- Declare minimum PHP (7.4) and WordPress (5.5) requirements; add PHP 8.6 compatibility CI and matching metadata checks.
 
 ## 4.0.0 (October 2026)
 - Removed unused pre-PSR-4 PHP aliases and obsolete Elementor shim; streamlined Classic Editor module resolution and Elementor preview iframe discovery. Retained saved-block migrations and cross-editor compatibility at data boundaries.
@@ -44,7 +47,7 @@
 ## 3.1.1 (September 2026)
 - Improved Gutenberg InnerBlocks templates and compatibility with older WordPress versions.
 
-## 3.1.0
+## 3.1.0 (August 24, 2026)
 * Fixed problem with `blueprint.json`.
 
 ## 3.0.0 (August 24, 2026)

@@ -988,6 +988,22 @@ final class TimelineWidget extends Widget_Base {
         );
 
         $this->add_control(
+            'tl_sticky_header_offset',
+            [
+                'label'       => __( 'Sticky Header Offset (px)', 'timeline-full-widget' ),
+                'type'        => Controls_Manager::NUMBER,
+                'default'     => 0,
+                'min'         => 0,
+                'max'         => 250,
+                'step'        => 1,
+                'description' => __( 'Fixed/sticky header height (px). Use 0 if none; admin bar offset is automatic.', 'timeline-full-widget' ),
+                'selectors'   => [
+                    '{{WRAPPER}} .timeline-wrapper' => '--tfw-header-offset: {{VALUE}}px;',
+                ],
+            ]
+        );
+
+        $this->add_control(
             'tl_is_marker_unique',
             [
                 'label'        => __( 'Use custom marker image', 'timeline-full-widget' ),

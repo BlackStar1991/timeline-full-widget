@@ -4,6 +4,8 @@
  * Description: A powerful and flexible Timeline plugin compatible with Elementor, Gutenberg, and Classic WordPress themes. Create responsive timelines and transfer layouts between sites using portable import/export!
  * Plugin URI: https://wordpress.org/plugins/timeline-full-widget
  * Version: 4.1.0
+ * Requires at least: 5.5
+ * Requires PHP: 7.4
  * License: GPL-2.0-or-later
  * License URI:  https://spdx.org/licenses/GPL-2.0-or-later.html
  * Author: Andry Zirka

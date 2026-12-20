@@ -30,6 +30,19 @@ $expect($meta['name'] === 'za/timeline-full-widget', 'Persisted parent block nam
 $expect($meta['textdomain'] === 'timeline-full-widget', 'Incorrect block translation domain');
 $expect(str_contains($plugin, 'Text Domain: timeline-full-widget'), 'Incorrect plugin text domain');
 $expect(str_contains($readme, 'Requires at least: 5.5'), 'WordPress minimum was changed without review');
+// Keep WordPress.org and the executable plugin header's minimum requirements in sync.
+$plugin_requires = static function (string $name) use ($plugin): ?string {
+    return preg_match('/^\s*\*\s*' . preg_quote($name, '/') . ':\s*(.*?)\s*$/m', $plugin, $match)
+        ? trim($match[1]) : null;
+};
+$readme_requires = static function (string $name) use ($readme): ?string {
+    return preg_match('/^' . preg_quote($name, '/') . ':\s*(.*?)\s*$/m', $readme, $match)
+        ? trim($match[1]) : null;
+};
+$expect($plugin_requires('Requires at least') === '5.5', 'Plugin header WordPress minimum is missing or incorrect');
+$expect($plugin_requires('Requires PHP') === '7.4', 'Plugin header PHP minimum is missing or incorrect');
+$expect($readme_requires('Requires at least') === $plugin_requires('Requires at least'), 'WordPress minimum differs between plugin and readme');
+$expect($readme_requires('Requires PHP') === $plugin_requires('Requires PHP'), 'PHP minimum differs between plugin and readme');
 foreach (['build/index.js','build/index.asset.php','build/index.css','build/style-index.css',
     'includes/Autoloader.php','includes/Plugin.php','includes/Elementor/TimelineWidget.php',
     'assets/css/core/style.css','assets/js/core/animation.js',

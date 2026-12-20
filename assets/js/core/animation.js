@@ -10,6 +10,25 @@ function log( ...args ) {
 	} catch ( e ) {}
 }
 
+/**
+ * Read only the two CSS custom properties on THIS Timeline. No searching for
+ * theme headers and no additional scroll listeners. The user provides the
+ * optional header height; WordPress toolbar height is provided by CSS.
+ * Refresh on scroll/resize so Elementor live controls and breakpoints apply.
+ */
+function getConfiguredStickyTop( wrapper, scrollParent ) {
+	if ( scrollParent !== window || ( window.innerWidth || 1024 ) <= 700 ) {
+		return 0;
+	}
+	const css = window.getComputedStyle( wrapper );
+	const px = ( property ) =>
+		Math.max( 0, parseFloat( css.getPropertyValue?.( property ) ) || 0 );
+	return Math.min(
+		( window.innerHeight || 0 ) / 2,
+		px( '--tfw-header-offset' ) + px( '--tfw-adminbar-offset' )
+	);
+}
+
 export function initTimelineAnimation( scopeEl ) {
 
 	const el = scopeEl && scopeEl.jquery ? scopeEl[ 0 ] : scopeEl;
@@ -78,6 +97,7 @@ export function initTimelineAnimation( scopeEl ) {
 		( el !== wrapper &&
 			el.querySelector &&
 			el.querySelector( '.timeline-line-animation' ) );
+	// Sticky Side Content is handled by CSS; without a line no JS is needed.
 	if ( ! line ) {
 		return null;
 	}
@@ -111,6 +131,8 @@ export function initTimelineAnimation( scopeEl ) {
 		);
 		scrollParent = window;
 	}
+
+	let configuredTop = getConfiguredStickyTop( wrapper, scrollParent );
 
 	const isInIframe = window.self !== window.top;
 	let parentWindow = null;
@@ -185,11 +207,12 @@ export function initTimelineAnimation( scopeEl ) {
 				}
 				ancestor = ancestor.parentElement;
 			}
+			top = Math.max( top, iframeRect.top + configuredTop );
 			bottom = Math.max( top, bottom );
 			return { top, bottom, middle: ( top + bottom ) / 2 };
 		}
 		if ( scrollParent === window ) {
-			return { top: 0, bottom: window.innerHeight, middle: window.innerHeight / 2 };
+			return { top: configuredTop, bottom: window.innerHeight, middle: ( configuredTop + window.innerHeight ) / 2 };
 		}
 		const bounds = scrollParent.getBoundingClientRect();
 		return { top: bounds.top, bottom: bounds.bottom, middle: ( bounds.top + bounds.bottom ) / 2 };
@@ -358,6 +381,7 @@ export function initTimelineAnimation( scopeEl ) {
 
 	// debounced stop after resize/scroll activity ends
 	function onScrollOrResize() {
+		configuredTop = getConfiguredStickyTop( wrapper, scrollParent );
 		startLoop();
 		clearTimeout( resizeTimer );
 		resizeTimer = setTimeout( () => stopLoop(), 700 );

@@ -1,7 +1,14 @@
 # AGENTS.md — Timeline Full Widget
 
-Instructions for coding agents maintaining **Timeline Full Widget** (plugin version **4.0.0** at this audit). Read the current code and changelog before changing behavior. Keep this guide aligned with the repository rather than assuming that a planned cross-editor abstraction already exists.
+Instructions for coding agents maintaining **Timeline Full Widget** (plugin version **4.1.0** in this archive). Read the current code and changelog before changing behavior. Keep this guide aligned with the repository rather than assuming that a planned cross-editor abstraction already exists.
 
+
+## PHP version compatibility checks (November 2026)
+
+- Plugin metadata in `timeline-full-widget.php` and `readme.txt` declares WordPress 5.5+ and PHP 7.4+; `scripts/check-release.php` verifies these agree.
+- `.github/workflows/php-compatibility.yml` lints every PHP file on PHP 7.4, 8.0, 8.2, 8.4, 8.5 and 8.6. Standalone PHP tests run on PHP 8.0+ (the **test harness** uses 8.0-only string helpers). The full `npm test` suite and strict deprecation checks run on PHP 8.6.
+- This workflow is **not** a real WordPress or Elementor integration test. Before announcing PHP 8.6 support, also smoke-test activation, Gutenberg, Elementor, Classic Editor, frontend animation and import/export on an actual WordPress instance with PHP 8.6. Do not update `Tested up to` without validating the target WordPress release.
+- The workflow and test utilities are excluded from WordPress.org distribution via `.distignore`; preserve that behavior.
 
 ## Clean-code and compatibility boundary (October 2026)
 

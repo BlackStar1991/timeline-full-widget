@@ -33,6 +33,7 @@ export const STYLE_KEYS = Object.freeze( {
     lineWidth: { gutenberg: 'lineWidth', elementor: 'timeline_line_width' },
     markerColor: { gutenberg: 'markerColor', elementor: 'timeline_marker_color' },
     markerSize: { gutenberg: 'markerSize', elementor: 'timeline_marker_size' },
+    stickyHeaderOffset: { gutenberg: 'stickyHeaderOffset', elementor: 'tl_sticky_header_offset' },
     animationLineColor: { gutenberg: 'animationLineColor', elementor: 'timeline_line_animation_color' },
     animationMarkerColor: { gutenberg: 'animationMarkerColor', elementor: 'timeline_marker_animation_color' },
 } );
@@ -446,7 +447,7 @@ function shouldSkip( key, options ) {
     if ( !options.identifiers && IDENTIFIER.test( key ) ) return true;
     if ( !options.classes && CLASSES.test( key ) ) return true;
     if ( !options.customStyles && CUSTOM.test( key ) ) return true;
-    if ( !options.animation && ANIMATION.test( key ) ) return true;
+    if ( !options.animation && ( ANIMATION.test( key ) || key === 'stickyHeaderOffset' || key === 'tl_sticky_header_offset' ) ) return true;
     if ( !options.links && LINK.test( key ) ) return true;
     return false;
 }
@@ -496,7 +497,8 @@ export function gutenbergToElementor( block, palette = {} ) {
         const value = attributes[ semantic ];
         if ( value === undefined || value === null || value === '' ) continue;
         mapped[ pair.elementor ] = semantic === 'lineWidth' || semantic === 'markerSize'
-            ? { size: Number( value ), unit: 'px' } : value;
+            ? { size: Number( value ), unit: 'px' }
+            : semantic === 'stickyHeaderOffset' ? Math.min( 250, Math.max( 0, Number( value ) || 0 ) ) : value;
     }
     const flag = ( value ) => value ? 'yes' : 'no';
     const booleanPairs = {
@@ -757,7 +759,8 @@ export function elementorToGutenberg( rawSettings ) {
     for ( const [semantic, pair] of Object.entries( STYLE_KEYS ) ) {
         const val = settings[ pair.elementor ];
         if ( val === undefined || val === null || val === '' ) continue;
-        attrs[ semantic ] = semantic === 'lineWidth' || semantic === 'markerSize' ? elementorLength( val, 4 ) : val;
+        attrs[ semantic ] = semantic === 'lineWidth' || semantic === 'markerSize' ? elementorLength( val, 4 )
+            : semantic === 'stickyHeaderOffset' ? Math.min( 250, Math.max( 0, Number( val ) || 0 ) ) : val;
     }
     const flagPairs = {
         tl_change_onside: 'onTheOneSide', tl_show_other_side: 'showOtherSide',

@@ -3,7 +3,8 @@ Contributors: Blackstar1991
 Donate link: https://www.paypal.com/donate/?hosted_button_id=TK9QQ5DE2K378
 Tags: timeline, Elementor, gutenberg blocks, editor, blocks
 Requires at least: 5.5
-Tested up to: 7.1
+Requires PHP: 7.4
+Tested up to: 7.2
 Stable tag: 4.1.0
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-2.0.html
@@ -17,6 +18,7 @@ Timeline Full Widget lets you build responsive timelines, roadmaps and milestone
 Features:
 
 - Custom line, marker, typography, spacing and animation settings.
+- Optional sticky/fixed theme-header offset with automatic WordPress admin-toolbar spacing.
 - Flexible per-item layouts, shared styles and independent item/card backgrounds.
 - Images and videos with optional media width in px or %.
 - Gutenberg side and main content areas that support compatible WordPress blocks.
@@ -69,8 +71,11 @@ https://translate.wordpress.org/projects/wp-plugins/timeline-full-widget/
 == Changelog ==
 
 = 4.1.0 =
-* Show the Gutenberg Timeline Item Media Settings panel only after adding an image or video; hide it again when media is removed.
-* Keep custom marker image settings accessible in a separate panel, even when no main media is attached.
+* Add a configurable sticky header offset for Gutenberg and Elementor, with automatic WordPress admin bar spacing.
+* Keep sticky markers and opposite-side content visible below fixed/sticky headers and adjust timeline animation timing accordingly.
+* Support independent offsets for multiple Timelines and preserve non-sticky markers on mobile.
+* Show the Gutenberg Timeline Item Media Settings panel only when an image or video is selected.
+* Keep custom marker settings accessible independently of main item media.
 
 = 4.0.0 =
 * Added selective cross-site import/export and compatible two-way Gutenberg/Elementor transfer.
